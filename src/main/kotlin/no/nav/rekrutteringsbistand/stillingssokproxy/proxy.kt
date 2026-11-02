@@ -63,6 +63,11 @@ private fun gjørRequest(request: Request, kortUrl: String): OpenSearchSvar {
 }
 
 private fun loggFeilsvar(request: Request, svar: OpenSearchSvar) {
+    if (svar.statuskode == 404) {
+        log.warn("Fant ikke dokument i OpenSearch. Method: ${request.method}, URI: ${request.endpoint}, HTTP Status: 404")
+        return
+    }
+
     log.error(
         "Feil ved kall mot OpenSearch. " +
         "Method: ${request.method}, " +
