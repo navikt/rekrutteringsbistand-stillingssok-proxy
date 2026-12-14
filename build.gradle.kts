@@ -20,6 +20,7 @@ tasks.withType<Test> {
 
 repositories {
     mavenCentral()
+    maven("https://github-package-registry-mirror.gc.nav.no/cached/maven-release")
 }
 
 val javalinVersion = "7.3.0"
@@ -34,15 +35,15 @@ dependencies {
     implementation("io.javalin:javalin:$javalinVersion")
     implementation("io.javalin:javalin-micrometer:$javalinVersion")
     implementation("net.logstash.logback:logstash-logback-encoder:9.0")
-    implementation("no.nav.security:token-validation-core:5.0.30")
+    implementation("no.nav.security:token-validation-core:7.1.4")
     implementation("org.opensearch.client:opensearch-java:3.11.0")
     implementation("io.micrometer:micrometer-core")
     implementation("io.micrometer:micrometer-registry-prometheus")
     implementation("io.prometheus:simpleclient_common:0.16.0")
 
-    testImplementation("no.nav.security:mock-oauth2-server:6.0.5")
+    testImplementation("no.nav.security:mock-oauth2-server:8.1.0")
     testImplementation("org.assertj:assertj-core:3.27.7")
-    testImplementation("org.mock-server:mockserver-netty:8.0.0")
+    testImplementation("org.mock-server:mockserver-netty:9.4.1")
     testImplementation("org.junit.jupiter:junit-jupiter-engine")
     testImplementation("org.junit.jupiter:junit-jupiter-api")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
