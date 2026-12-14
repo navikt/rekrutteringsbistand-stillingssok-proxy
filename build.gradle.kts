@@ -1,5 +1,5 @@
 plugins {
-    kotlin("jvm") version "2.4.20"
+    kotlin("jvm") version "2.5.0"
     application
 }
 
@@ -22,20 +22,20 @@ repositories {
     mavenCentral()
 }
 
-val javalinVersion = "7.2.3"
+val javalinVersion = "7.3.0"
 
 dependencies {
-    implementation(platform("io.micrometer:micrometer-bom:1.17.1"))
+    implementation(platform("io.micrometer:micrometer-bom:1.18.0"))
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
 
     implementation(kotlin("stdlib"))
-    implementation("ch.qos.logback:logback-classic:1.6.5")
+    implementation("ch.qos.logback:logback-classic:1.6.8")
     implementation("io.github.cdimascio:dotenv-kotlin:6.5.1")
     implementation("io.javalin:javalin:$javalinVersion")
     implementation("io.javalin:javalin-micrometer:$javalinVersion")
     implementation("net.logstash.logback:logstash-logback-encoder:9.0")
     implementation("no.nav.security:token-validation-core:5.0.30")
-    implementation("org.opensearch.client:opensearch-java:3.10.0")
+    implementation("org.opensearch.client:opensearch-java:3.11.0")
     implementation("io.micrometer:micrometer-core")
     implementation("io.micrometer:micrometer-registry-prometheus")
     implementation("io.prometheus:simpleclient_common:0.16.0")
