@@ -20,6 +20,7 @@ tasks.withType<Test> {
 
 repositories {
     mavenCentral()
+    maven("https://github-package-registry-mirror.gc.nav.no/cached/maven-release")
 }
 
 val javalinVersion = "7.3.0"
