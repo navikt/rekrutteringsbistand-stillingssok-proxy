@@ -18,6 +18,36 @@ tasks.withType<Test> {
     useJUnitPlatform()
 }
 
+// Kjører med kun appens runtime-classpath, slik at testavhengigheter ikke skjuler klasser som mangler i prod.
+testing {
+    suites {
+        register<JvmTestSuite>("runtimeClasspathTest") {
+            useJUnitJupiter()
+            dependencies {
+                implementation(project())
+            }
+            targets.all {
+                testTask.configure {
+                    val arbeidsmappe = layout.buildDirectory.dir("runtimeClasspathTest-workdir")
+                    doFirst { arbeidsmappe.get().asFile.mkdirs() }
+                    workingDir(arbeidsmappe)
+                    environment("OPEN_SEARCH_URI", "http://localhost:9200")
+                    environment("OPEN_SEARCH_USERNAME", "test")
+                    environment("OPEN_SEARCH_PASSWORD", "test")
+                }
+            }
+        }
+    }
+}
+
+configurations.named("runtimeClasspathTestImplementation") {
+    extendsFrom(configurations.implementation.get())
+}
+
+tasks.named("check") {
+    dependsOn(testing.suites.named("runtimeClasspathTest"))
+}
+
 repositories {
     mavenCentral()
     maven("https://github-package-registry-mirror.gc.nav.no/cached/maven-release")
@@ -37,6 +67,7 @@ dependencies {
     implementation("net.logstash.logback:logstash-logback-encoder:9.0")
     implementation("no.nav.security:token-validation-core:7.1.4")
     implementation("org.opensearch.client:opensearch-java:3.11.0")
+    implementation("org.reactivestreams:reactive-streams:1.0.4")
     implementation("io.micrometer:micrometer-core")
     implementation("io.micrometer:micrometer-registry-prometheus")
     implementation("io.prometheus:simpleclient_common:0.16.0")
