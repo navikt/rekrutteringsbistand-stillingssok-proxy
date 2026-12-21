@@ -56,16 +56,16 @@ repositories {
 val javalinVersion = "7.3.0"
 
 dependencies {
-    implementation(platform("io.micrometer:micrometer-bom:1.18.0"))
+    implementation(platform("io.micrometer:micrometer-bom:1.18.1"))
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
 
     implementation(kotlin("stdlib"))
-    implementation("ch.qos.logback:logback-classic:1.6.8")
-    implementation("io.github.cdimascio:dotenv-kotlin:6.5.1")
+    implementation("ch.qos.logback:logback-classic:1.6.10")
+    implementation("io.github.cdimascio:dotenv-kotlin:6.6.0")
     implementation("io.javalin:javalin:$javalinVersion")
     implementation("io.javalin:javalin-micrometer:$javalinVersion")
     implementation("net.logstash.logback:logstash-logback-encoder:9.0")
-    implementation("no.nav.security:token-validation-core:7.1.7")
+    implementation("no.nav.security:token-validation-core:7.1.8")
     implementation("org.opensearch.client:opensearch-java:3.11.0")
     implementation("org.reactivestreams:reactive-streams:1.0.4")
     implementation("io.micrometer:micrometer-core")
