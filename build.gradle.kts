@@ -65,7 +65,7 @@ dependencies {
     implementation("io.javalin:javalin:$javalinVersion")
     implementation("io.javalin:javalin-micrometer:$javalinVersion")
     implementation("net.logstash.logback:logstash-logback-encoder:9.0")
-    implementation("no.nav.security:token-validation-core:7.1.9")
+    implementation("no.nav.security:token-validation-core:7.1.10")
     implementation("org.opensearch.client:opensearch-java:3.11.0")
     implementation("org.reactivestreams:reactive-streams:1.0.4")
     implementation("io.micrometer:micrometer-core")
