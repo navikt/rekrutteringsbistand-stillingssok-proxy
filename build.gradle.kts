@@ -72,7 +72,7 @@ dependencies {
     implementation("io.micrometer:micrometer-registry-prometheus")
     implementation("io.prometheus:simpleclient_common:0.16.0")
 
-    testImplementation("no.nav.security:mock-oauth2-server:8.1.0")
+    testImplementation("no.nav.security:mock-oauth2-server:8.1.1")
     testImplementation("org.assertj:assertj-core:3.27.7")
     testImplementation("org.mock-server:mockserver-netty:9.4.1")
     testImplementation("org.junit.jupiter:junit-jupiter-engine")
